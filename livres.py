@@ -95,3 +95,24 @@ def modifier_livre(id_livre, **champs):
             raise ValueError("Un autre livre porte deja ce titre et cet auteur.")
     stockage.sauvegarder(FICHIER_LIVRES, livres)
     return livre
+
+def supprimer_livre(id_livre):
+    """Supprime un livre existant et renvoie True."""
+    livres = stockage.charger(FICHIER_LIVRES)
+    livre = next((element for element in livres if element["id"] == id_livre), None)
+    if livre is None:
+        raise ValueError(f"Livre introuvable : {id_livre}.")
+    livres.remove(livre)
+    stockage.sauvegarder(FICHIER_LIVRES, livres)
+    return True
+
+
+def rechercher_livres(terme):
+    """Recherche un terme dans le titre ou l'auteur, sans tenir compte de la casse."""
+    if terme is None or not str(terme).strip():
+        raise ValueError("Le terme de recherche est obligatoire.")
+    cle = str(terme).strip().casefold()
+    return [
+        livre for livre in lister_livres()
+        if cle in livre["titre"].casefold() or cle in livre["auteur"].casefold()
+    ]
