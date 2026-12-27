@@ -116,3 +116,7 @@ def rechercher_livres(terme):
         livre for livre in stockage.charger(FICHIER_LIVRES)
         if cle in livre["titre"].casefold() or cle in livre["auteur"].casefold()
     ]
+
+def lister_livres():
+    """Renvoie tous les livres enregistres."""
+    return stockage.charger(FICHIER_LIVRES)
