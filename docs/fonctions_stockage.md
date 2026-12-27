@@ -1,12 +1,12 @@
 # Fonctions et stockage de GestBiblio
 
-#  1. Les fonctions de stockage.py
+##  1. Les fonctions de stockage.py
 - `chemin_fichier(nom_fichier)` : donne le chemin du fichier dans le dossier `data`.
 - `charger(nom_fichier)` : lit un fichier JSON et renvoie une liste. Si le fichier est absent ou vide, elle renvoie une liste vide.
 - `sauvegarder(nom_fichier, donnees)` : écrit la liste dans le fichier JSON. Elle crée le dossier `data` s'il n'existe pas.
 - `prochain_id(donnees)` : renvoie le plus grand identifiant + 1, ou 1 si la liste est vide.
 
-# 2. Les formats JSON
+## 2. Les formats JSON
 
 Chaque fichier contient une liste. Les dates sont au format AAAA-MM-JJ.
 
@@ -31,3 +31,19 @@ Chaque fichier contient une liste. Les dates sont au format AAAA-MM-JJ.
 - `date_emprunt` :le jour de l'emprunt
 - `date_retour_prevue` : donc 14 jours après l'emprunt
 - `date_retour` :le  jour du retour, ou `null` si le livre n'est pas rendu
+
+## 3. Les erreurs
+
+Quand une règle n'est pas respectée, le programme lève une `ValueError` avec un message en français. Le menu affiche ce message et continue, sans s'arrêter.
+
+### Dans stockage.py
+
+- le contenu du fichier JSON est invalide
+- le fichier ne contient pas une liste
+
+### Dans livres.py
+
+- le titre, l'auteur ou l'année est vide
+- l'année n'est pas un nombre entier, ou elle est hors limites (avant 1450 ou trop loin dans le futur)
+- un livre avec le même titre et le même auteur existe déjà
+- le livre demandé n'existe pas
