@@ -10,20 +10,20 @@
 
 Chaque fichier contient une liste. Les dates sont au format AAAA-MM-JJ.
 
-# livres.json
+### livres.json
 
 - `id` : le numéro unique du livre
 - `titre` et `auteur` : des textes obligatoires
 - `annee` :l'année de parution, un nombre entier
 - `disponible` : donne `true` si le livre est libre et `false` s'il est emprunté
 
-# membres.json
+### membres.json
 
 - `id` :le numéro unique du membre
 - `nom`, `prenom` et `email` : des textes obligatoires
 - `date_inscription` :la  date d'inscription du membre
 
-# emprunts.json
+### emprunts.json
 
 - `id` : le numéro unique de l'emprunt
 - `id_livre` :le numéro du livre emprunté
