@@ -85,3 +85,25 @@ def emprunter_livre(id_livre, id_membre, date=None):
     stockage.sauvegarder(FICHIER_EMPRUNTS, emprunts)
     livres.modifier_livre(id_livre, disponible=False)
     return emprunt
+
+
+def rendre_livre(id_livre, date=None):
+    """Enregistre le retour d'un livre emprunte, le rend disponible et renvoie l'emprunt."""
+    id_livre = _verifier_id(id_livre, "livre")
+    jour_retour = _date_reference(date)
+    if livres.trouver_livre(id_livre) is None:
+        raise ValueError(f"Livre introuvable : {id_livre}.")
+    emprunts = stockage.charger(FICHIER_EMPRUNTS)
+    emprunt = next(
+        (e for e in reversed(emprunts)
+         if e["id_livre"] == id_livre and e.get("date_retour") is None),
+        None,
+    )
+    if emprunt is None:
+        raise ValueError(f"Aucun emprunt en cours pour le livre : {id_livre}.")
+    if jour_retour < _en_date(emprunt["date_emprunt"]):
+        raise ValueError("La date de retour ne peut pas preceder la date d'emprunt.")
+    emprunt["date_retour"] = jour_retour.isoformat()
+    stockage.sauvegarder(FICHIER_EMPRUNTS, emprunts)
+    livres.modifier_livre(id_livre, disponible=True)
+    return emprunt
