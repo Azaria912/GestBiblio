@@ -47,3 +47,21 @@ Quand une règle n'est pas respectée, le programme lève une `ValueError` avec 
 - l'année n'est pas un nombre entier, ou elle est hors limites (avant 1450 ou trop loin dans le futur)
 - un livre avec le même titre et le même auteur existe déjà
 - le livre demandé n'existe pas
+
+- la disponibilité n'est ni vrai ni faux
+- on modifie un champ qui n'existe pas, ou aucun champ
+- le terme de recherche est vide
+
+### Dans membres.py
+
+- un champ obligatoire est vide
+- l'e-mail est déjà utilisé par un autre membre
+- le membre demandé n'existe pas
+
+### Dans emprunts.py
+
+- l'identifiant du livre ou du membre est invalide ou inconnu
+- le livre est déjà emprunté
+- on rend un livre qui n'est pas emprunté
+- la date n'est pas au format AAAA-MM-JJ
+- la date de retour est avant la date d'emprunt
