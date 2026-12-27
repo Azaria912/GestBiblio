@@ -113,7 +113,7 @@ def rechercher_livres(terme):
         raise ValueError("Le terme de recherche est obligatoire.")
     cle = str(terme).strip().casefold()
     return [
-        livre for livre in lister_livres()
+        livre for livre in stockage.charger(FICHIER_LIVRES)
         if cle in livre["titre"].casefold() or cle in livre["auteur"].casefold()
     ]
 
