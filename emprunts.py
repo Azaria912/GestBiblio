@@ -107,3 +107,53 @@ def rendre_livre(id_livre, date=None):
     stockage.sauvegarder(FICHIER_EMPRUNTS, emprunts)
     livres.modifier_livre(id_livre, disponible=True)
     return emprunt
+
+
+def lister_emprunts():
+    """Renvoie tout l'historique des emprunts."""
+    return stockage.charger(FICHIER_EMPRUNTS)
+
+
+def lister_emprunts_en_cours():
+    """Renvoie les emprunts qui n'ont pas encore ete retournes."""
+    return [e for e in lister_emprunts() if e.get("date_retour") is None]
+
+
+def lister_emprunts_en_retard(date=None):
+    """Renvoie les emprunts en cours dont la date de retour prevue est depassee."""
+    jour = _date_reference(date)
+    return [
+        emprunt for emprunt in lister_emprunts_en_cours()
+        if _en_date(emprunt["date_retour_prevue"]) < jour
+    ]
+
+
+def detailler_emprunts(liste):
+    """Enrichit des emprunts du titre, du nom complet du membre et des jours de retard.
+
+    Le retard d'un emprunt en cours est calcule par rapport a aujourd'hui ;
+    celui d'un emprunt rendu correspond au retard constate a la date de retour.
+    """
+    jour = Date.today()
+    resultat = []
+    for emprunt in liste:
+        detail = dict(emprunt)
+        livre = livres.trouver_livre(emprunt["id_livre"])
+        detail["titre_livre"] = livre["titre"] if livre else "Livre inconnu"
+        membre = _trouver_membre(emprunt["id_membre"])
+        if membre:
+            nom_complet = " ".join(
+                str(partie) for partie in (membre.get("prenom"), membre.get("nom"))
+                if partie
+            )
+            detail["nom_membre"] = nom_complet or "Membre inconnu"
+        else:
+            detail["nom_membre"] = "Membre inconnu"
+        prevue = _en_date(emprunt["date_retour_prevue"])
+        if emprunt.get("date_retour") is None:
+            retard = (jour - prevue).days
+        else:
+            retard = (_en_date(emprunt["date_retour"]) - prevue).days
+        detail["jours_de_retard"] = max(0, retard)
+        resultat.append(detail)
+    return resultat
