@@ -46,7 +46,8 @@ def menu():
                 resultats = livres.rechercher_livres(terme)
                 vue_livres.afficher_liste(resultats, "Resultats de la recherche")
             elif choix == "6":
-                vue.afficher_message("Option disponible apres J2-04.")
+                disponibles = livres.lister_livres_disponibles()
+                vue_livres.afficher_liste(disponibles, "Livres disponibles")
             elif choix == "0":
                 return
             else:
