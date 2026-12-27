@@ -34,4 +34,9 @@ def sauvegarder(nom_fichier, donnees):
     with open(chemin_fichier(nom_fichier), "w", encoding="utf-8") as fichier:
         json.dump(donnees, fichier, ensure_ascii=False, indent=2)
 
+def prochain_id(donnees):
+    """Renvoie le plus grand identifiant existant + 1 (1 si la liste est vide)."""
+    if not donnees:
+        return 1
+    return max(int(element["id"]) for element in donnees) + 1
 
