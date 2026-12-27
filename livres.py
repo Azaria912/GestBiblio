@@ -120,3 +120,12 @@ def rechercher_livres(terme):
 def lister_livres():
     """Renvoie tous les livres enregistres."""
     return stockage.charger(FICHIER_LIVRES)
+
+def lister_livres_disponibles():
+    """Retourne uniquement les livres disponibles."""
+    livres = lister_livres()
+
+    return [
+        livre for livre in livres
+        if livre.get("disponible", False)
+    ]
