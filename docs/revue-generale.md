@@ -52,3 +52,13 @@ Résultat de la commande unique de tests sur ce périmètre : **14 tests, OK** (
 ## 5. Conclusion
 
 Le code existant est lisible et cohérent avec les conventions. La priorité est de fusionner les briques Membres, Statistiques et tests, puis de réaliser l'intégration complète du menu (J3-09) et de mettre à jour cette revue après intégration. Les points « Bloquant » et « Important » doivent être levés avant la fusion de `develop` vers `main` et la release v1.0.0.
+
+## 6. Vérification anticipée des branches en attente
+
+En prévisualisation locale, les branches `feat/membres-inscription`, `test/membres`, `test/emprunts` et `feat/stats-taux-occupation` ont été fusionnées ensemble pour tester l'intégration avant leur fusion sur `develop`.
+
+- **Bonne nouvelle** : sur 51 tests exécutés, 49 passent ; les 2 échecs correspondent au même cas limite d'inscription.
+- **Bug détecté dans `membres.py`** : `_verifier_email()` accepte `"@example.com"` car il vérifie seulement la présence de `@` et d'un point après le dernier `@`, sans contrôler que la partie locale est non vide. Le test `test_inscrire_email_invalide_refuse` de `tests/test_membres.py` le refuse à juste titre.
+- **Correction proposée (J2-05 / J2-08, à reporter dans J4-02)** : exiger une partie locale non vide, un seul `@` et un domaine non vide contenant un point, par exemple :
+  `partie_locale, separateur, domaine = email.partition("@")` puis refuser si `not partie_locale` ou `email.count("@") != 1` ou `"." not in domaine` ou `domaine.startswith(".")` ou `domaine.endswith(".")`.
+- Une fois ce correctif appliqué dans `feat/membres-inscription`, les tests de `test/membres` et l'intégration pourront être validés.
