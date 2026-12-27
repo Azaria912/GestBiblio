@@ -65,3 +65,13 @@ Quand une règle n'est pas respectée, le programme lève une `ValueError` avec 
 - on rend un livre qui n'est pas emprunté
 - la date n'est pas au format AAAA-MM-JJ
 - la date de retour est avant la date d'emprunt
+
+## 4. Le taux d'occupation
+
+Le taux d'occupation est la part des livres actuellement empruntés :
+
+`nombre de livres non disponibles / nombre total de livres`
+
+Le résultat est compris entre 0 et 1. Il vaut 0.0 s'il n'y a aucun livre.
+
+Exemple : 1 livre emprunté sur 4 donne 0.25, soit 25 %.
