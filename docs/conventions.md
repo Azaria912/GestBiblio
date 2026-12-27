@@ -48,7 +48,8 @@
     "id": 1,
     "nom": "Dupont",
     "prenom": "Alice",
-    "email": "alice.dupont@example.com"
+    "email": "alice.dupont@example.com",
+    "date_inscription": "2026-03-15"
   }
 ]
 ```
@@ -61,6 +62,7 @@
     "id_livre": 1,
     "id_membre": 1,
     "date_emprunt": "2026-04-01",
+    "date_retour_prevue": "2026-04-15",
     "date_retour": null
   }
 ]
