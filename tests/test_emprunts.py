@@ -210,6 +210,18 @@ class TestListerEtDetailler(BaseTestEmprunts):
         self.assertEqual(detail["nom_membre"], "Membre inconnu")
         self.assertEqual(detail["jours_de_retard"], 5)
 
+    def test_detailler_retard_plancher_zero(self):
+        """Un emprunt non echu ou rendu a l'heure n'a aucun jour de retard."""
+        aujourd_hui = date.today()
+        emprunts.emprunter_livre(1, 1, (aujourd_hui - timedelta(days=5)).isoformat())
+        emprunts.emprunter_livre(2, 2, (aujourd_hui - timedelta(days=20)).isoformat())
+        emprunts.rendre_livre(2, (aujourd_hui - timedelta(days=6)).isoformat())
+        originaux = emprunts.lister_emprunts()
+        details = emprunts.detailler_emprunts(originaux)
+        self.assertEqual(details[0]["jours_de_retard"], 0)
+        self.assertEqual(details[1]["jours_de_retard"], 0)
+        self.assertNotIn("titre_livre", originaux[0])
+        self.assertNotIn("titre_livre", originaux[1])
     def test_absence_de_donnees(self):
         """Sans aucun emprunt, toutes les listes sont vides."""
         self.assertEqual(emprunts.lister_emprunts(), [])
