@@ -20,6 +20,7 @@ def _verifier_email(email):
         not partie_locale
         or not separateur
         or email.count("@") != 1
+        or ".." in email
         or "." not in domaine
         or domaine.startswith(".")
         or domaine.endswith(".")
