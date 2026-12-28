@@ -21,6 +21,7 @@ def _verifier_email(email):
         or not separateur
         or email.count("@") != 1
         or ".." in email
+        or any(caractere.isspace() for caractere in email)
         or "." not in domaine
         or domaine.startswith(".")
         or domaine.endswith(".")
