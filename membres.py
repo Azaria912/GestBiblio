@@ -15,7 +15,15 @@ def _verifier_texte(valeur, nom):
 def _verifier_email(email):
     """Verifie un format minimal d'adresse email."""
     email = _verifier_texte(email, "email")
-    if "@" not in email or "." not in email.split("@")[-1]:
+    partie_locale, separateur, domaine = email.partition("@")
+    if (
+        not partie_locale
+        or not separateur
+        or email.count("@") != 1
+        or "." not in domaine
+        or domaine.startswith(".")
+        or domaine.endswith(".")
+    ):
         raise ValueError("L'adresse email n'est pas valide.")
     return email
  
@@ -41,7 +49,7 @@ def inscrire_membre(nom, prenom, email):
  
  
 def trouver_membre(id_membre):
-    """Renvoie le membre correspondant a l'identifiant, ou None (contribution croisee de Carlos)."""
+    """Renvoie le membre correspondant a l'identifiant, ou None."""
     for membre in stockage.charger(FICHIER_MEMBRES):
         if membre["id"] == id_membre:
             return membre
