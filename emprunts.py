@@ -4,15 +4,10 @@ from datetime import date as Date
 from datetime import datetime, timedelta
 
 import livres
+import membres
 import stockage
 
-try:
-    import membres
-except ImportError:  # membres.py n'est pas encore fusionne sur develop
-    membres = None
-
 FICHIER_EMPRUNTS = "emprunts.json"
-FICHIER_MEMBRES = "membres.json"
 DUREE_EMPRUNT = 14
 FORMAT_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -48,16 +43,6 @@ def _verifier_id(valeur, nom):
         raise ValueError(f"Identifiant de {nom} invalide : {valeur}.") from erreur
 
 
-def _trouver_membre(id_membre):
-    """Renvoie le membre correspondant a l'identifiant, ou None."""
-    if membres is not None:
-        return membres.trouver_membre(id_membre)
-    for membre in stockage.charger(FICHIER_MEMBRES):
-        if membre.get("id") == id_membre:
-            return membre
-    return None
-
-
 def emprunter_livre(id_livre, id_membre, date=None):
     """Enregistre un emprunt valide, rend le livre indisponible et renvoie l'emprunt."""
     id_livre = _verifier_id(id_livre, "livre")
@@ -66,7 +51,7 @@ def emprunter_livre(id_livre, id_membre, date=None):
     livre = livres.trouver_livre(id_livre)
     if livre is None:
         raise ValueError(f"Livre introuvable : {id_livre}.")
-    if _trouver_membre(id_membre) is None:
+    if membres.trouver_membre(id_membre) is None:
         raise ValueError(f"Membre introuvable : {id_membre}.")
     if not livre["disponible"]:
         raise ValueError(f"Le livre {id_livre} est deja emprunte.")
@@ -140,7 +125,7 @@ def detailler_emprunts(liste):
         detail = dict(emprunt)
         livre = livres.trouver_livre(emprunt["id_livre"])
         detail["titre_livre"] = livre["titre"] if livre else "Livre inconnu"
-        membre = _trouver_membre(emprunt["id_membre"])
+        membre = membres.trouver_membre(emprunt["id_membre"])
         if membre:
             nom_complet = " ".join(
                 str(partie) for partie in (membre.get("prenom"), membre.get("nom"))
