@@ -69,6 +69,15 @@ class TestLivres(unittest.TestCase):
         self.assertEqual(livres.lister_livres(), [])
         with self.assertRaises(ValueError):
             livres.supprimer_livre(livre["id"])
+  
+    def test_supprimer_livre_emprunte_refuse(self):
+        """Un livre indisponible (emprunte) ne peut pas etre supprime."""
+        livre = livres.ajouter_livre("Titre", "Auteur", 2000)
+        livres.modifier_livre(livre["id"], disponible=False)
+        with self.assertRaises(ValueError):
+            livres.supprimer_livre(livre["id"])
+        self.assertIsNotNone(livres.trouver_livre(livre["id"]))
+        self.assertFalse(livres.trouver_livre(livre["id"])["disponible"])
  
     def test_rechercher_par_titre_et_auteur(self):
         """La recherche ignore la casse et couvre titre et auteur."""

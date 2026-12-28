@@ -97,11 +97,18 @@ def modifier_livre(id_livre, **champs):
     return livre
 
 def supprimer_livre(id_livre):
-    """Supprime un livre existant et renvoie True."""
+    """Supprime un livre existant et renvoie True.
+
+    Un livre indisponible (emprunte) ne peut pas etre supprime.
+    """
     livres = stockage.charger(FICHIER_LIVRES)
     livre = next((element for element in livres if element["id"] == id_livre), None)
     if livre is None:
         raise ValueError(f"Livre introuvable : {id_livre}.")
+    if not livre.get("disponible", False):
+        raise ValueError(
+            f"Le livre {id_livre} est emprunte et ne peut pas etre supprime."
+        )
     livres.remove(livre)
     stockage.sauvegarder(FICHIER_LIVRES, livres)
     return True
