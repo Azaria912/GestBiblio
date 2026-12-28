@@ -1,88 +1,49 @@
-# \# GestBiblio
+# GestBiblio
 
-# 
+Application de gestion de bibliothèque (Python, MVC, JSON).
 
-# Application de gestion d'une bibliotheque en Python (architecture MVC, donnees JSON).
+## Fonctionnalités prévues
 
-# 
+- Livres : ajouter, modifier, supprimer, lister, rechercher
+- Membres : inscrire, modifier, désinscrire, lister
+- Emprunts : emprunter (14 jours), rendre, suivre les retards
+- Statistiques : livres les plus empruntés, membres les plus actifs, taux d'occupation
 
-# \## Fonctionnalites prevues
+## Installation
 
-# 
+Il faut Python 3 et Git.
 
-# \- Livres : ajouter, modifier, supprimer, lister, rechercher
+```bash
+git clone https://github.com/Azaria912/GestBiblio.git
+cd GestBiblio
+```
 
-# \- Membres : inscrire, modifier, desinscrire, lister
+## Utilisation
 
-# \- Emprunts : emprunter (14 jours), rendre, suivre les retards
+```bash
+python main.py
+```
 
-# \- Statistiques : livres les plus empruntes, membres les plus actifs, taux d'occupation
+## Tests
 
-# 
+Les tests utilisent `unittest` et isolent leurs données dans un dossier temporaire : ils n'écrivent jamais dans `data/`. Depuis la racine du projet :
 
-# \## Installation
+```bash
+python -m unittest discover tests
+```
 
-# 
+Le dossier `tests/` contient un fichier `test_<module>.py` par module de modèle (par exemple `tests/test_stockage.py`).
 
-# Il faut Python 3 et Git.
+## Documentation
 
-# 
+- `docs/charte.md`
+- `docs/conventions.md`
+- `docs/fonctions_stockage.md`
 
-# ```bash
+## Équipe
 
-# git clone https://github.com/Azaria912/GestBiblio.git
+Anicet (Livres), Armand (Membres), Carlos (Emprunts), Aimée (Statistiques), Franck (Stockage et commun).
 
-# cd GestBiblio
+## Trello
 
-# ```
-
-# 
-
-# \## Utilisation
-
-# 
-
-# ```bash
-
-# python main.py
-
-# ```
-
-# 
-
-# \## Tests
-
-# 
-
-# ```bash
-
-# python -m unittest discover tests
-
-# ```
-
-# 
-
-# \## Documentation
-
-# 
-
-# \- `docs/conventions.md`
-
-# \- `docs/fonctions\_stockage.md`
-
-# 
-
-# \## Equipe
-
-# 
-
-# Anicet (Livres), Armand (Membres), Carlos (Emprunts), Aimee (Statistiques), Franck (Stockage et commun).
-
-# 
-
-# \## Trello
-
-# 
-
-# https://trello.com/b/eNt4zMNi/gestbiblio
-
+https://trello.com/b/eNt4zMNi/gestbiblio
