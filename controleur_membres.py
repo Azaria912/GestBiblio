@@ -2,6 +2,7 @@
 import vue
 import vue_membres
 import membres
+import emprunts
  
  
 def menu():
@@ -35,6 +36,11 @@ def menu():
                 vue_membres.afficher_membre(membres.modifier_membre(identifiant, **champs))
             elif choix == "3":
                 identifiant = vue.demander_entier("Identifiant du membre : ")
+                if any(
+                    emprunt["id_membre"] == identifiant
+                    for emprunt in emprunts.lister_emprunts_en_cours()
+                ):
+                    raise ValueError("Le membre a un emprunt en cours.")
                 if membres.desinscrire_membre(identifiant):
                     vue.afficher_message("Membre desinscrit.")
             elif choix == "4":
