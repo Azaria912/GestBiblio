@@ -28,7 +28,11 @@ def demander_texte(invite):
 
 def demander_entier(invite):
     """Lit un entier saisi par l'utilisateur (sans regle metier)."""
-    return int(input(invite).strip())
+    saisie = input(invite).strip()
+    try:
+        return int(saisie)
+    except ValueError as erreur:
+        raise ValueError("Veuillez saisir un nombre entier.") from erreur
 
 
 def pause():
