@@ -20,7 +20,7 @@ def menu_principal():
             print("Au revoir !")
             return
         if choix in ("1", "2", "3", "4"):
-            print("Module pas encore disponible.")
+            print("Option indisponible pour le moment.")
         else:
             print("Choix invalide.")
 
