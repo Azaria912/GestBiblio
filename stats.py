@@ -70,3 +70,18 @@ def membres_plus_actifs(n=5):
             classement.append((membre, nombre))
     classement.sort(key=lambda couple: (-couple[1], couple[0]["id"]))
     return classement[:n]
+
+
+def taux_occupation():
+    """Renvoie la part des livres non disponibles, entre 0 et 1.
+
+    Le taux vaut 0.0 s'il n'y a aucun livre. Les livres sont lus via
+    livres.lister_livres(), sans modification des donnees.
+    """
+    tous_les_livres = livres.lister_livres()
+    if not tous_les_livres:
+        return 0.0
+    non_disponibles = sum(
+        1 for livre in tous_les_livres if not livre.get("disponible", False)
+    )
+    return non_disponibles / len(tous_les_livres)
