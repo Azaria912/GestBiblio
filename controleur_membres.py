@@ -23,6 +23,8 @@ def menu():
                 vue_membres.afficher_membre(membres.inscrire_membre(nom, prenom, email))
             elif choix == "2":
                 identifiant = vue.demander_entier("Identifiant du membre : ")
+                if membres.trouver_membre(identifiant) is None:
+                    raise ValueError(f"Membre introuvable : {identifiant}.")
                 nom = vue.demander_texte("Nouveau nom (Entree pour conserver) : ")
                 prenom = vue.demander_texte("Nouveau prenom (Entree pour conserver) : ")
                 email = vue.demander_texte("Nouvel email (Entree pour conserver) : ")
