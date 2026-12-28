@@ -1,12 +1,7 @@
 """Statistiques de la bibliotheque (modele, lecture seule)."""
 import emprunts
 import livres
-import stockage
-
-try:
-    import membres
-except ImportError:  # membres.py n'est pas encore fusionne sur develop
-    membres = None
+import membres
 
 
 def _verifier_limite(n):
@@ -45,16 +40,6 @@ def livres_plus_empruntes(n=5):
     return classement[:n]
 
 
-def _trouver_membre(id_membre):
-    """Renvoie le membre correspondant a l'identifiant, ou None."""
-    if membres is not None:
-        return membres.trouver_membre(id_membre)
-    for membre in stockage.charger("membres.json"):
-        if membre.get("id") == id_membre:
-            return membre
-    return None
-
-
 def membres_plus_actifs(n=5):
     """Renvoie les n membres les plus actifs sous forme de couples (membre, nombre).
 
@@ -65,7 +50,7 @@ def membres_plus_actifs(n=5):
     n = _verifier_limite(n)
     classement = []
     for id_membre, nombre in _compter_emprunts("id_membre").items():
-        membre = _trouver_membre(id_membre)
+        membre = membres.trouver_membre(id_membre)
         if membre is not None:
             classement.append((membre, nombre))
     classement.sort(key=lambda couple: (-couple[1], couple[0]["id"]))

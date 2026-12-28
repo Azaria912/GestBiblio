@@ -24,6 +24,8 @@ def menu():
                 vue_livres.afficher_livre(livres.ajouter_livre(titre, auteur, annee))
             elif choix == "2":
                 identifiant = vue.demander_entier("Identifiant du livre : ")
+                if livres.trouver_livre(identifiant) is None:
+                    raise ValueError(f"Livre introuvable : {identifiant}.")
                 titre = vue.demander_texte("Nouveau titre (Entree pour conserver) : ")
                 auteur = vue.demander_texte("Nouvel auteur (Entree pour conserver) : ")
                 annee = vue.demander_texte("Nouvelle annee (Entree pour conserver) : ")

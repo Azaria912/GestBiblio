@@ -9,7 +9,7 @@ def _verifier_texte(valeur, nom):
     """Verifie qu'un champ texte obligatoire n'est pas vide."""
     if valeur is None or not str(valeur).strip():
         raise ValueError(f"Le champ {nom} est obligatoire.")
-    return str(valeur).strip()
+    return " ".join(str(valeur).split())
  
  
 def _verifier_email(email):
@@ -20,6 +20,7 @@ def _verifier_email(email):
         not partie_locale
         or not separateur
         or email.count("@") != 1
+        or ".." in email
         or any(caractere.isspace() for caractere in email)
         or "." not in domaine
         or domaine.startswith(".")
